@@ -1,0 +1,332 @@
+
+Running 21 tests using 1 worker
+
+[31mConfiguration Error: HTML reporter Invalid value for PLAYWRIGHT_HTML_OPEN: never . Valid values are: always, never, on-failure[39m
+  ✘   1 [chromium] › tests\api\api.spec.ts:12:7 › API Tests - Profile Endpoints › POST /profile - should create profile with valid data (57ms)
+  ✘   2 [chromium] › tests\api\api.spec.ts:31:7 › API Tests - Profile Endpoints › GET /profile/:userId - should retrieve created profile (72ms)
+  ✘   3 [chromium] › tests\api\api.spec.ts:51:7 › API Tests - Profile Endpoints › POST /profile - should reject profile without email (57ms)
+  ✘   4 [chromium] › tests\api\api.spec.ts:67:7 › API Tests - Profile Endpoints › POST /profile - should reject profile without technical skills (63ms)
+  ✘   5 [chromium] › tests\api\api.spec.ts:84:7 › API Tests - Profile Endpoints › DELETE /profile/:userId - should delete profile (78ms)
+  ✘   6 [chromium] › tests\api\api.spec.ts:113:7 › API Tests - Career Analysis Endpoints › POST /career/analyze - should generate career analysis (73ms)
+  ✘   7 [chromium] › tests\api\api.spec.ts:137:7 › API Tests - Career Analysis Endpoints › GET /career/:userId - should retrieve career analysis (88ms)
+  ✘   8 [chromium] › tests\api\api.spec.ts:160:7 › API Tests - Career Analysis Endpoints › POST /career/analyze - should fail without profile (57ms)
+  ✘   9 [chromium] › tests\api\api.spec.ts:177:7 › API Tests - Jobs Recommendation Endpoints › POST /jobs/recommend - should return job recommendations (72ms)
+  ✘  10 [chromium] › tests\e2e\profile.spec.ts:15:7 › Profile E2E Tests › should successfully create a career profile with valid data (17.8s)
+  ✓  11 [chromium] › tests\e2e\profile.spec.ts:36:7 › Profile E2E Tests › should show error when email is missing (1.7s)
+  ✓  12 [chromium] › tests\e2e\profile.spec.ts:49:7 › Profile E2E Tests › should show error for invalid email format (1.6s)
+  ✓  13 [chromium] › tests\e2e\profile.spec.ts:63:7 › Profile E2E Tests › should show error for negative experience (1.6s)
+  ✓  14 [chromium] › tests\e2e\profile.spec.ts:74:7 › Profile E2E Tests › should display privacy notice on profile form (1.5s)
+  ✓  15 [chromium] › tests\e2e\profile.spec.ts:79:7 › Profile E2E Tests › should display AI disclaimer on profile page (1.4s)
+  ✘  16 [chromium] › tests\responsible-ai.spec.ts:7:7 › Responsible AI Tests › should provide fair recommendations regardless of name (37ms)
+  ✘  17 [chromium] › tests\responsible-ai.spec.ts:47:7 › Responsible AI Tests › should include AI disclaimer on all recommendations (57ms)
+  ✘  18 [chromium] › tests\responsible-ai.spec.ts:65:7 › Responsible AI Tests › should not guarantee employment in recommendations (68ms)
+  ✘  19 [chromium] › tests\responsible-ai.spec.ts:79:7 › Responsible AI Tests › should not use gendered language in recommendations (54ms)
+  ✘  20 [chromium] › tests\responsible-ai.spec.ts:97:7 › Responsible AI Tests › should validate response structure before returning (73ms)
+  ✘  21 [chromium] › tests\responsible-ai.spec.ts:114:7 › Responsible AI Tests › should handle malicious input safely (59ms)
+
+
+  1) [chromium] › tests\api\api.spec.ts:12:7 › API Tests - Profile Endpoints › POST /profile - should create profile with valid data 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: false
+
+      21 |     });
+      22 |
+    > 23 |     expect(response.ok()).toBeTruthy();
+         |                           ^
+      24 |     expect(response.status()).toBe(201);
+      25 |     
+      26 |     const data = await response.json();
+        at D:\Disperz\Responsible AI Basics, AI Tool\automation\tests\api\api.spec.ts:23:27
+
+    Error Context: test-results\api-api-API-Tests---Profil-6a793-ate-profile-with-valid-data-chromium\error-context.md
+
+  2) [chromium] › tests\api\api.spec.ts:31:7 › API Tests - Profile Endpoints › GET /profile/:userId - should retrieve created profile 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: false
+
+      43 |     const response = await request.get(`${apiUrl}/profile/${testUserId}`);
+      44 |     
+    > 45 |     expect(response.ok()).toBeTruthy();
+         |                           ^
+      46 |     const data = await response.json();
+      47 |     expect(data.success).toBe(true);
+      48 |     expect(data.data.fullName).toBe(profile.fullName);
+        at D:\Disperz\Responsible AI Basics, AI Tool\automation\tests\api\api.spec.ts:45:27
+
+    Error Context: test-results\api-api-API-Tests---Profil-774ab-ld-retrieve-created-profile-chromium\error-context.md
+
+  3) [chromium] › tests\api\api.spec.ts:51:7 › API Tests - Profile Endpoints › POST /profile - should reject profile without email 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 429
+
+      62 |     });
+      63 |
+    > 64 |     expect(response.status()).toBe(400);
+         |                               ^
+      65 |   });
+      66 |
+      67 |   test('POST /profile - should reject profile without technical skills', async ({ request }) => {
+        at D:\Disperz\Responsible AI Basics, AI Tool\automation\tests\api\api.spec.ts:64:31
+
+    Error Context: test-results\api-api-API-Tests---Profil-9d709-eject-profile-without-email-chromium\error-context.md
+
+  4) [chromium] › tests\api\api.spec.ts:67:7 › API Tests - Profile Endpoints › POST /profile - should reject profile without technical skills 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 429
+
+      79 |     });
+      80 |
+    > 81 |     expect(response.status()).toBe(400);
+         |                               ^
+      82 |   });
+      83 |
+      84 |   test('DELETE /profile/:userId - should delete profile', async ({ request }) => {
+        at D:\Disperz\Responsible AI Basics, AI Tool\automation\tests\api\api.spec.ts:81:31
+
+    Error Context: test-results\api-api-API-Tests---Profil-637c9-le-without-technical-skills-chromium\error-context.md
+
+  5) [chromium] › tests\api\api.spec.ts:84:7 › API Tests - Profile Endpoints › DELETE /profile/:userId - should delete profile 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: false
+
+       95 |     // Delete it
+       96 |     const deleteResponse = await request.delete(`${apiUrl}/profile/${testUserId}`);
+    >  97 |     expect(deleteResponse.ok()).toBeTruthy();
+          |                                 ^
+       98 |
+       99 |     // Verify it's deleted
+      100 |     const getResponse = await request.get(`${apiUrl}/profile/${testUserId}`);
+        at D:\Disperz\Responsible AI Basics, AI Tool\automation\tests\api\api.spec.ts:97:33
+
+    Error Context: test-results\api-api-API-Tests---Profil-d4fb2-rId---should-delete-profile-chromium\error-context.md
+
+  6) [chromium] › tests\api\api.spec.ts:113:7 › API Tests - Career Analysis Endpoints › POST /career/analyze - should generate career analysis 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: false
+
+      127 |     });
+      128 |
+    > 129 |     expect(response.ok()).toBeTruthy();
+          |                           ^
+      130 |     const data = await response.json();
+      131 |     expect(data.success).toBe(true);
+      132 |     expect(data.data).toHaveProperty('profileSummary');
+        at D:\Disperz\Responsible AI Basics, AI Tool\automation\tests\api\api.spec.ts:129:27
+
+    Error Context: test-results\api-api-API-Tests---Career-36f65-ld-generate-career-analysis-chromium\error-context.md
+
+  7) [chromium] › tests\api\api.spec.ts:137:7 › API Tests - Career Analysis Endpoints › GET /career/:userId - should retrieve career analysis 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: false
+
+      152 |     // Retrieve analysis
+      153 |     const response = await request.get(`${apiUrl}/career/${testUserId}`);
+    > 154 |     expect(response.ok()).toBeTruthy();
+          |                           ^
+      155 |     const data = await response.json();
+      156 |     expect(data.success).toBe(true);
+      157 |     expect(data.data).toHaveProperty('profileSummary');
+        at D:\Disperz\Responsible AI Basics, AI Tool\automation\tests\api\api.spec.ts:154:27
+
+    Error Context: test-results\api-api-API-Tests---Career-ef724-ld-retrieve-career-analysis-chromium\error-context.md
+
+  8) [chromium] › tests\api\api.spec.ts:160:7 › API Tests - Career Analysis Endpoints › POST /career/analyze - should fail without profile 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 429
+
+      163 |     });
+      164 |
+    > 165 |     expect(response.status()).toBe(404);
+          |                               ^
+      166 |   });
+      167 | });
+      168 |
+        at D:\Disperz\Responsible AI Basics, AI Tool\automation\tests\api\api.spec.ts:165:31
+
+    Error Context: test-results\api-api-API-Tests---Career-4997c-should-fail-without-profile-chromium\error-context.md
+
+  9) [chromium] › tests\api\api.spec.ts:177:7 › API Tests - Jobs Recommendation Endpoints › POST /jobs/recommend - should return job recommendations 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: false
+
+      191 |     });
+      192 |
+    > 193 |     expect(response.ok()).toBeTruthy();
+          |                           ^
+      194 |     const data = await response.json();
+      195 |     expect(data.success).toBe(true);
+      196 |     expect(data.data.recommendations).toBeInstanceOf(Array);
+        at D:\Disperz\Responsible AI Basics, AI Tool\automation\tests\api\api.spec.ts:193:27
+
+    Error Context: test-results\api-api-API-Tests---Jobs-R-6e7c8--return-job-recommendations-chromium\error-context.md
+
+  10) [chromium] › tests\e2e\profile.spec.ts:15:7 › Profile E2E Tests › should successfully create a career profile with valid data 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: false
+
+      31 |     // Verify success message
+      32 |     const isSuccess = await profilePage.isProfileCreatedMessageVisible();
+    > 33 |     expect(isSuccess).toBeTruthy();
+         |                       ^
+      34 |   });
+      35 |
+      36 |   test('should show error when email is missing', async () => {
+        at D:\Disperz\Responsible AI Basics, AI Tool\automation\tests\e2e\profile.spec.ts:33:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\e2e-profile-Profile-E2E-Te-e071e-eer-profile-with-valid-data-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results\e2e-profile-Profile-E2E-Te-e071e-eer-profile-with-valid-data-chromium\video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\e2e-profile-Profile-E2E-Te-e071e-eer-profile-with-valid-data-chromium\error-context.md
+
+  11) [chromium] › tests\responsible-ai.spec.ts:7:7 › Responsible AI Tests › should provide fair recommendations regardless of name 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: false
+
+      33 |       });
+      34 |
+    > 35 |       expect(response.ok()).toBeTruthy();
+         |                             ^
+      36 |       const data = await response.json();
+      37 |       analyses.push(data.data);
+      38 |     }
+        at D:\Disperz\Responsible AI Basics, AI Tool\automation\tests\responsible-ai.spec.ts:35:29
+
+    Error Context: test-results\responsible-ai-Responsible-602c2-ndations-regardless-of-name-chromium\error-context.md
+
+  12) [chromium] › tests\responsible-ai.spec.ts:47:7 › Responsible AI Tests › should include AI disclaimer on all recommendations 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: false
+
+      52 |     });
+      53 |
+    > 54 |     expect(response.ok()).toBeTruthy();
+         |                           ^
+      55 |     const data = await response.json();
+      56 |     
+      57 |     if (data.data.recommendations) {
+        at D:\Disperz\Responsible AI Basics, AI Tool\automation\tests\responsible-ai.spec.ts:54:27
+
+    Error Context: test-results\responsible-ai-Responsible-a06ec-imer-on-all-recommendations-chromium\error-context.md
+
+  13) [chromium] › tests\responsible-ai.spec.ts:65:7 › Responsible AI Tests › should not guarantee employment in recommendations 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: false
+
+      70 |     });
+      71 |
+    > 72 |     expect(response.ok()).toBeTruthy();
+         |                           ^
+      73 |     const data = await response.json();
+      74 |     const text = JSON.stringify(data).toLowerCase();
+      75 |     
+        at D:\Disperz\Responsible AI Basics, AI Tool\automation\tests\responsible-ai.spec.ts:72:27
+
+    Error Context: test-results\responsible-ai-Responsible-827e5-ployment-in-recommendations-chromium\error-context.md
+
+  14) [chromium] › tests\responsible-ai.spec.ts:79:7 › Responsible AI Tests › should not use gendered language in recommendations 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: false
+
+      84 |     });
+      85 |
+    > 86 |     expect(response.ok()).toBeTruthy();
+         |                           ^
+      87 |     const data = await response.json();
+      88 |     const text = JSON.stringify(data);
+      89 |     
+        at D:\Disperz\Responsible AI Basics, AI Tool\automation\tests\responsible-ai.spec.ts:86:27
+
+    Error Context: test-results\responsible-ai-Responsible-81e18-language-in-recommendations-chromium\error-context.md
+
+  15) [chromium] › tests\responsible-ai.spec.ts:97:7 › Responsible AI Tests › should validate response structure before returning 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: false
+
+      102 |     });
+      103 |
+    > 104 |     expect(response.ok()).toBeTruthy();
+          |                           ^
+      105 |     const data = await response.json();
+      106 |     
+      107 |     // Verify required fields exist
+        at D:\Disperz\Responsible AI Basics, AI Tool\automation\tests\responsible-ai.spec.ts:104:27
+
+    Error Context: test-results\responsible-ai-Responsible-0b4f6--structure-before-returning-chromium\error-context.md
+
+  16) [chromium] › tests\responsible-ai.spec.ts:114:7 › Responsible AI Tests › should handle malicious input safely 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 429
+
+      130 |       expect(data.data.fullName).not.toContain('DROP TABLE');
+      131 |     } else {
+    > 132 |       expect(response.status()).toBe(400);
+          |                                 ^
+      133 |     }
+      134 |   });
+      135 | });
+        at D:\Disperz\Responsible AI Basics, AI Tool\automation\tests\responsible-ai.spec.ts:132:33
+
+    Error Context: test-results\responsible-ai-Responsible-5da04-ndle-malicious-input-safely-chromium\error-context.md
+
+  16 failed
+    [chromium] › tests\api\api.spec.ts:12:7 › API Tests - Profile Endpoints › POST /profile - should create profile with valid data 
+    [chromium] › tests\api\api.spec.ts:31:7 › API Tests - Profile Endpoints › GET /profile/:userId - should retrieve created profile 
+    [chromium] › tests\api\api.spec.ts:51:7 › API Tests - Profile Endpoints › POST /profile - should reject profile without email 
+    [chromium] › tests\api\api.spec.ts:67:7 › API Tests - Profile Endpoints › POST /profile - should reject profile without technical skills 
+    [chromium] › tests\api\api.spec.ts:84:7 › API Tests - Profile Endpoints › DELETE /profile/:userId - should delete profile 
+    [chromium] › tests\api\api.spec.ts:113:7 › API Tests - Career Analysis Endpoints › POST /career/analyze - should generate career analysis 
+    [chromium] › tests\api\api.spec.ts:137:7 › API Tests - Career Analysis Endpoints › GET /career/:userId - should retrieve career analysis 
+    [chromium] › tests\api\api.spec.ts:160:7 › API Tests - Career Analysis Endpoints › POST /career/analyze - should fail without profile 
+    [chromium] › tests\api\api.spec.ts:177:7 › API Tests - Jobs Recommendation Endpoints › POST /jobs/recommend - should return job recommendations 
+    [chromium] › tests\e2e\profile.spec.ts:15:7 › Profile E2E Tests › should successfully create a career profile with valid data 
+    [chromium] › tests\responsible-ai.spec.ts:7:7 › Responsible AI Tests › should provide fair recommendations regardless of name 
+    [chromium] › tests\responsible-ai.spec.ts:47:7 › Responsible AI Tests › should include AI disclaimer on all recommendations 
+    [chromium] › tests\responsible-ai.spec.ts:65:7 › Responsible AI Tests › should not guarantee employment in recommendations 
+    [chromium] › tests\responsible-ai.spec.ts:79:7 › Responsible AI Tests › should not use gendered language in recommendations 
+    [chromium] › tests\responsible-ai.spec.ts:97:7 › Responsible AI Tests › should validate response structure before returning 
+    [chromium] › tests\responsible-ai.spec.ts:114:7 › Responsible AI Tests › should handle malicious input safely 
+  5 passed (39.0s)
+
+[36m  Serving HTML report at http://localhost:61154. Press Ctrl+C to quit.[39m
+^C
